@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliance Digital PRO · Gobernanza IA, RGPD y Ciberseguridad para PYMEs</title>
+<meta name="description" content="Evalúa gratis el cumplimiento de tu organización en RGPD, cookies, ciberseguridad e IA segura. Resultado inmediato. EU AI Act, ISO 42001, ISO 27001.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:{950:'#040a18',900:'#081222',800:'#0c1a33',700:'#132952',600:'#1a3d70'},brand:{500:'#0ea5e9',400:'#38bdf8',300:'#7dd3fc',200:'#bae6fd',100:'#e0f2fe'},cyber:{500:'#06b6d4',400:'#22d3ee',300:'#67e8f9'},mint:{500:'#10b981',400:'#34d399'},warn:{500:'#f59e0b',400:'#fbbf24'},danger:{500:'#ef4444',400:'#f87171'},purp:{500:'#8b5cf6',400:'#a78bfa'},sl:{100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569'}},fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}}</script>
+<style>
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.6)}}@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(239,68,68,.12)}50%{box-shadow:0 0 40px rgba(239,68,68,.25)}}@keyframes ticker{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}@keyframes fsi{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.anim-pdot{animation:pdot 2s infinite}.anim-glow{animation:glow 3s ease infinite}.anim-ticker{animation:ticker 1s ease infinite}
+.fu{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.fu.on{opacity:1;transform:translateY(0)}
+.q-slide{display:none}.q-slide.active{display:block;animation:fsi .3s ease}
+.opt.sel{border-color:#0ea5e9!important;background:rgba(14,165,233,.08)!important}.opt.sel .od{background:#0ea5e9;border-color:#0ea5e9}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px}
+.hero-glow{background:radial-gradient(ellipse 70% 50% at 60% 40%,rgba(14,165,233,.18) 0%,transparent 70%),radial-gradient(ellipse 40% 35% at 25% 70%,rgba(6,182,212,.1) 0%,transparent 60%)}
+.need-tab.act{border-color:#0ea5e9!important;background:rgba(14,165,233,.1)!important;color:#38bdf8!important}
+.need-tab-all.act{background:#0ea5e9!important;color:#fff!important;border-color:#0ea5e9!important}
+.need-panel{display:none}.need-panel.act{display:block;animation:fsi .3s ease}
+.sc-fill{stroke-dasharray:339;stroke-dashoffset:339;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .3s}
+.bkd-fill{height:100%;border-radius:9999px;transition:width 1s ease .5s;width:0}
+.modal-ov{position:fixed;inset:0;background:rgba(4,10,24,.8);backdrop-filter:blur(4px);z-index:200}
+.modal-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:#0c1a33;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px;max-width:440px;width:calc(100% - 48px);animation:fup .3s ease}
+#nn-canvas{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.7}
+/* Cookie-free badge */
+.cookie-badge{position:fixed;bottom:24px;left:24px;z-index:90;display:flex;align-items:center;gap:0;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.cookie-badge-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.15));border:1.5px solid rgba(16,185,129,.3);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;transition:all .3s ease;backdrop-filter:blur(12px)}
+.cookie-badge:hover .cookie-badge-icon{border-color:rgba(16,185,129,.6);box-shadow:0 0 24px rgba(16,185,129,.25);transform:scale(1.08)}
+.cookie-badge-icon .cookie-svg{width:24px;height:24px;transition:transform .3s ease}
+.cookie-badge:hover .cookie-badge-icon .cookie-svg{transform:rotate(-12deg)}
+.cookie-badge-icon .slash{position:absolute;width:32px;height:2.5px;background:linear-gradient(90deg,transparent,#ef4444,#ef4444,transparent);border-radius:2px;transform:rotate(-45deg);opacity:.85}
+.cookie-badge-icon .check-dot{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:#10b981;border:2px solid #040a18;display:flex;align-items:center;justify-content:center}
+.cookie-badge-icon .check-dot svg{width:10px;height:10px;color:white}
+.cookie-badge-text{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.cookie-badge:hover .cookie-badge-text{max-width:320px;opacity:1;margin-left:10px}
+.cookie-badge-text-inner{background:linear-gradient(135deg,rgba(12,26,51,.95),rgba(19,41,82,.95));border:1px solid rgba(16,185,129,.25);border-radius:14px;padding:10px 16px;backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:2px}
+.cookie-badge-text-inner .cb-title{font-size:.78rem;font-weight:700;color:#34d399;display:flex;align-items:center;gap:5px}
+.cookie-badge-text-inner .cb-sub{font-size:.68rem;color:#94a3b8;line-height:1.4}
+/* Badge pulse ring */
+@keyframes cookie-ring{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.8);opacity:0}}
+.cookie-badge-icon::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(16,185,129,.3);animation:cookie-ring 3s ease-out infinite}
+/* Tooltip on click */
+.cookie-tooltip{position:absolute;bottom:60px;left:0;min-width:280px;background:linear-gradient(135deg,#0c1a33,#132952);border:1px solid rgba(16,185,129,.2);border-radius:16px;padding:20px;opacity:0;transform:translateY(8px);pointer-events:none;transition:all .3s ease;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.cookie-tooltip.vis{opacity:1;transform:translateY(0);pointer-events:auto}
+.cookie-tooltip::after{content:'';position:absolute;bottom:-6px;left:20px;width:12px;height:12px;background:#132952;border-right:1px solid rgba(16,185,129,.2);border-bottom:1px solid rgba(16,185,129,.2);transform:rotate(45deg)}
+/* Cookie crumb particles */
+@keyframes crumb-float{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(0)}}
+.cookie-crumb{position:absolute;width:4px;height:4px;border-radius:50%;pointer-events:none}
+
+@keyframes float-orb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-20px) scale(1.1)}50%{transform:translate(-10px,25px) scale(.95)}75%{transform:translate(-25px,-15px) scale(1.05)}}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.hero-orb-1{width:400px;height:400px;background:radial-gradient(circle,rgba(14,165,233,.2),transparent 70%);top:-5%;right:10%;animation:float-orb 12s ease-in-out infinite}
+.hero-orb-2{width:300px;height:300px;background:radial-gradient(circle,rgba(6,182,212,.15),transparent 70%);bottom:5%;left:5%;animation:float-orb 15s ease-in-out infinite reverse}
+.hero-orb-3{width:250px;height:250px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);top:40%;left:40%;animation:float-orb 18s ease-in-out infinite 3s}
+</style>
+</head>
+<body class="bg-navy-950 text-white font-sans antialiased overflow-x-hidden">
+
+<!-- NAV -->
+<nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300" style="padding:16px 0">
+<div class="max-w-7xl mx-auto px-6"><div class="flex items-center justify-between">
+<a href="#" class="flex items-center gap-3"><div class="w-9 h-9 bg-brand-500 rounded-lg flex items-center justify-center shadow-lg shadow-brand-500/30"><svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="text-lg font-extrabold tracking-tight">Compliance<span class="text-brand-400">Digital</span><span class="text-cyber-400 text-xs font-mono ml-1">PRO</span></span></a>
+<div class="hidden lg:flex items-center gap-6">
+<a href="#recibes" class="text-[13px] text-sl-400 hover:text-white transition font-medium">Qué recibes</a>
+<a href="#evaluamos" class="text-[13px] text-sl-400 hover:text-white transition font-medium">Áreas</a>
+<a href="#test" class="text-[13px] text-sl-400 hover:text-white transition font-medium">Check gratis</a>
+<a href="#frameworks" class="text-[13px] text-sl-400 hover:text-white transition font-medium">Frameworks</a>
+<a href="#servicios" class="text-[13px] text-sl-400 hover:text-white transition font-medium">Servicios</a>
+<a href="#contacto" class="text-[13px] font-bold bg-brand-500 text-white px-5 py-2.5 rounded-lg hover:bg-brand-400 transition shadow-lg shadow-brand-500/25">Solicitar presupuesto</a>
+</div>
+<button class="lg:hidden text-sl-400" onclick="document.getElementById('mob').classList.toggle('hidden')"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div>
+<div id="mob" class="hidden lg:hidden mt-4 bg-navy-800 rounded-xl p-4 border border-white/5 space-y-1">
+<a href="#recibes" class="block py-2 text-sm text-sl-300">Qué recibes</a><a href="#evaluamos" class="block py-2 text-sm text-sl-300">Áreas</a><a href="#test" class="block py-2 text-sm text-sl-300">Check gratis</a><a href="#frameworks" class="block py-2 text-sm text-sl-300">Frameworks</a><a href="#servicios" class="block py-2 text-sm text-sl-300">Servicios</a><a href="#contacto" class="block mt-2 text-center text-sm font-bold bg-brand-500 text-white px-5 py-2.5 rounded-lg">Solicitar presupuesto</a>
+</div></div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden" id="hero-section">
+<canvas id="nn-canvas"></canvas>
+<div class="hero-orb hero-orb-1"></div>
+<div class="hero-orb hero-orb-2"></div>
+<div class="hero-orb hero-orb-3"></div>
+<div class="hero-glow absolute inset-0 pointer-events-none"></div>
+<div class="grid-bg absolute inset-0 pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10"><div class="grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<div class="flex items-center gap-3 mb-6"><div class="w-2 h-2 rounded-full bg-cyber-400 anim-pdot"></div><span class="font-mono text-xs font-medium text-cyber-400 tracking-widest uppercase">Check gratuito · Resultado inmediato</span></div>
+<h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-tight mb-6">¿Tu organización cumple con <span class="bg-gradient-to-r from-brand-400 via-cyber-400 to-mint-400 bg-clip-text text-transparent">RGPD, Ciber e IA?</span></h1>
+<p class="text-lg text-sl-400 leading-relaxed max-w-xl mb-8">Evalúa en 3 minutos el nivel de cumplimiento legal y de seguridad de tu organización. Sin tecnicismos. Resultado con semáforo, score y acciones concretas.</p>
+<div class="flex flex-wrap gap-2.5 mb-8">
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-500/12 text-brand-400 border border-brand-500/20"><span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>RGPD Web</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-cyber-500/12 text-cyber-400 border border-cyber-500/20"><span class="w-1.5 h-1.5 rounded-full bg-cyber-400"></span>Cookies</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-purp-500/12 text-purp-400 border border-purp-500/20"><span class="w-1.5 h-1.5 rounded-full bg-purp-400"></span>Ciberseguridad</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-mint-500/12 text-mint-400 border border-mint-500/20"><span class="w-1.5 h-1.5 rounded-full bg-mint-400"></span>IA Segura · EU AI Act</span>
+</div>
+<div class="flex flex-wrap gap-4">
+<a href="#test" class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-brand-500/30 transition-all text-sm"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Hacer el check gratuito</a>
+<a href="#servicios" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white font-semibold px-7 py-4 rounded-xl border border-white/10 transition-all text-sm backdrop-blur">Ver servicios</a>
+</div>
+</div>
+<div class="space-y-5">
+<!-- Countdown -->
+<div class="bg-navy-800/80 backdrop-blur border border-danger-500/20 rounded-2xl p-6 anim-glow">
+<div class="flex items-center gap-2 mb-2"><svg class="w-4 h-4 text-danger-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="font-mono text-[10px] font-bold text-danger-400 tracking-wider uppercase">Conformidad IA de Alto Riesgo</span></div>
+<p class="text-xs text-sl-400 mb-4">Si tu IA clasifica para RRHH, Banca o Educación, el tiempo de gracia se agota.</p>
+<div class="grid grid-cols-4 gap-2.5 mb-3">
+<div class="bg-navy-950/60 rounded-xl p-2.5 text-center border border-white/5"><div class="text-2xl font-extrabold font-mono" id="cd-d">---</div><div class="text-[9px] text-sl-500 font-medium uppercase tracking-wider mt-0.5">Días</div></div>
+<div class="bg-navy-950/60 rounded-xl p-2.5 text-center border border-white/5"><div class="text-2xl font-extrabold font-mono" id="cd-h">--</div><div class="text-[9px] text-sl-500 font-medium uppercase tracking-wider mt-0.5">Horas</div></div>
+<div class="bg-navy-950/60 rounded-xl p-2.5 text-center border border-white/5"><div class="text-2xl font-extrabold font-mono" id="cd-m">--</div><div class="text-[9px] text-sl-500 font-medium uppercase tracking-wider mt-0.5">Min</div></div>
+<div class="bg-navy-950/60 rounded-xl p-2.5 text-center border border-white/5"><div class="text-2xl font-extrabold font-mono text-danger-400 anim-ticker" id="cd-s">--</div><div class="text-[9px] text-sl-500 font-medium uppercase tracking-wider mt-0.5">Seg</div></div>
+</div>
+<p class="text-[11px] text-sl-500">Fecha límite: <strong class="text-danger-400">2 de agosto de 2026</strong> — Art. 6-49 EU AI Act</p>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-4 gap-3">
+<div class="bg-navy-800/50 border border-white/5 rounded-xl p-3 text-center"><div class="text-xl font-extrabold font-mono counter" data-target="4">0</div><div class="text-[10px] text-sl-500 mt-0.5">Áreas evaluadas</div></div>
+<div class="bg-navy-800/50 border border-white/5 rounded-xl p-3 text-center"><div class="text-xl font-extrabold font-mono counter" data-target="12">0</div><div class="text-[10px] text-sl-500 mt-0.5">Preguntas clave</div></div>
+<div class="bg-navy-800/50 border border-white/5 rounded-xl p-3 text-center"><div class="text-xl font-extrabold font-mono text-brand-400">~3min</div><div class="text-[10px] text-sl-500 mt-0.5">Resultado</div></div>
+<div class="bg-navy-800/50 border border-white/5 rounded-xl p-3 text-center"><div class="text-xl font-extrabold font-mono text-mint-400">100%</div><div class="text-[10px] text-sl-500 mt-0.5">Gratuito</div></div>
+</div>
+</div>
+</div></div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="py-16 bg-navy-900 border-y border-white/5">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12 fu"><span class="font-mono text-xs font-medium text-cyber-400 tracking-widest uppercase">Cronograma Regulatorio</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Hitos del EU AI Act</h2></div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-navy-800 border border-mint-500/20 rounded-2xl p-5 fu"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mint-500/15 text-mint-400 border border-mint-500/20 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-mint-400"></span>En vigor</span><div class="font-mono text-sm font-bold mb-1">Ago 2024</div><h3 class="font-bold text-sm mb-1">EU AI Act</h3><p class="text-xs text-sl-400">Reglamento en vigor.</p></div>
+<div class="bg-navy-800 border border-mint-500/20 rounded-2xl p-5 fu"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mint-500/15 text-mint-400 border border-mint-500/20 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-mint-400"></span>Aplicable</span><div class="font-mono text-sm font-bold mb-1">Feb 2025</div><h3 class="font-bold text-sm mb-1">Prohibiciones IA</h3><p class="text-xs text-sl-400">Prácticas prohibidas (Art. 5).</p></div>
+<div class="bg-navy-800 border border-warn-500/20 rounded-2xl p-5 fu"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-warn-500/15 text-warn-400 border border-warn-500/20 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-warn-400"></span>Próximo</span><div class="font-mono text-sm font-bold mb-1">Ago 2025</div><h3 class="font-bold text-sm mb-1">GPAI & Códigos</h3><p class="text-xs text-sl-400">Modelos propósito general.</p></div>
+<div class="bg-navy-800 border border-danger-500/25 rounded-2xl p-5 fu"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-danger-500/15 text-danger-400 border border-danger-500/20 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-danger-400 anim-pdot"></span>Crítico</span><div class="font-mono text-sm font-bold mb-1">Ago 2026</div><h3 class="font-bold text-sm mb-1">Alto Riesgo</h3><p class="text-xs text-sl-400">RRHH, Banca, Educación.</p></div>
+<div class="bg-navy-800 border border-white/8 rounded-2xl p-5 fu"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-sl-400 border border-white/8 mb-3"><span class="w-1.5 h-1.5 rounded-full bg-sl-400"></span>Futuro</span><div class="font-mono text-sm font-bold mb-1">2027+</div><h3 class="font-bold text-sm mb-1">Plena Aplicación</h3><p class="text-xs text-sl-400">AI Act + ISO + RGPD.</p></div>
+</div></div>
+</section>
+
+<!-- QUÉ RECIBES -->
+<section id="recibes" class="py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-14 fu"><span class="font-mono text-xs font-medium text-brand-400 tracking-widest uppercase">Qué recibes</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Todo lo que necesitas saber, de un vistazo</h2><p class="text-sl-400 mt-3 max-w-lg">Sin informes de cien páginas. Sin tecnicismos. Solo lo que importa para actuar.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3 class="font-bold mb-2">Score 0–100</h3><p class="text-sm text-sl-400">Puntuación global ponderada por área.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-cyber-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-cyber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></div><h3 class="font-bold mb-2">Semáforo de riesgo</h3><p class="text-sm text-sl-400">Verde, amarillo o rojo. Lectura instantánea.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-purp-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-purp-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><h3 class="font-bold mb-2">Acciones prioritarias</h3><p class="text-sm text-sl-400">3 a 5 medidas concretas ordenadas por impacto.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-mint-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-mint-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6M3 15h6"/></svg></div><h3 class="font-bold mb-2">Desglose por área</h3><p class="text-sm text-sl-400">RGPD, cookies, ciberseguridad e IA por separado.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 class="font-bold mb-2">Indicador ENS <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-400 border border-brand-500/20 ml-1">Opcional</span></h3><p class="text-sm text-sl-400">Para sector público o datos sensibles.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="w-11 h-11 rounded-xl bg-cyber-500/15 flex items-center justify-center mb-4"><svg class="w-5 h-5 text-cyber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3 class="font-bold mb-2">Ruta de adecuación</h3><p class="text-sm text-sl-400">Te orientamos al servicio más adecuado.</p></div>
+</div></div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section class="py-24 bg-navy-900 border-y border-white/5">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-14 fu"><span class="font-mono text-xs font-medium text-brand-400 tracking-widest uppercase">Para quién</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Diseñado para profesionales que no tienen tiempo</h2><p class="text-sl-400 mt-3 max-w-lg mx-auto">Si gestionas datos, presencia web o tecnología, esto es para ti.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="text-3xl mb-3">⚖️</div><h3 class="font-bold mb-2">Abogados y despachos</h3><p class="text-sm text-sl-400">Verifica el cumplimiento propio o el de tus clientes.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="text-3xl mb-3">🏢</div><h3 class="font-bold mb-2">Consultores y asesores</h3><p class="text-sm text-sl-400">Diagnóstico rápido y accionable para tus clientes.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="text-3xl mb-3">🏛️</div><h3 class="font-bold mb-2">Equipos institucionales</h3><p class="text-sm text-sl-400">Primer chequeo de exposición normativa.</p></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/25 transition-all fu"><div class="text-3xl mb-3">🚀</div><h3 class="font-bold mb-2">PYMEs con web y IA</h3><p class="text-sm text-sl-400">Probablemente tengas lagunas que corregir.</p></div>
+</div></div>
+</section>
+
+<!-- QUÉ EVALUAMOS -->
+<section id="evaluamos" class="py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-14 fu"><span class="font-mono text-xs font-medium text-cyber-400 tracking-widest uppercase">Qué evaluamos</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">4 áreas críticas, un solo check</h2><p class="text-sl-400 mt-3 max-w-lg">Ponderadas según su peso en el riesgo real de incumplimiento.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-brand-500/30 transition-all fu"><div class="flex items-start justify-between mb-4"><div class="w-11 h-11 rounded-xl bg-brand-500/15 flex items-center justify-center"><svg class="w-5 h-5 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><span class="font-mono text-xs text-sl-400 bg-white/5 px-2 py-1 rounded-full">30 pts</span></div><h3 class="font-bold mb-2">RGPD Web</h3><p class="text-sm text-sl-400 mb-3">Política de privacidad, aviso legal y bases legales.</p><div class="flex flex-wrap gap-1.5"><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Privacidad</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Aviso legal</span></div></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-cyber-500/30 transition-all fu"><div class="flex items-start justify-between mb-4"><div class="w-11 h-11 rounded-xl bg-cyber-500/15 flex items-center justify-center"><svg class="w-5 h-5 text-cyber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><span class="font-mono text-xs text-sl-400 bg-white/5 px-2 py-1 rounded-full">20 pts</span></div><h3 class="font-bold mb-2">Cookies</h3><p class="text-sm text-sl-400 mb-3">Banner, bloqueo previo e inventario de scripts.</p><div class="flex flex-wrap gap-1.5"><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Bloqueo previo</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Scripts</span></div></div>
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-6 hover:border-purp-500/30 transition-all fu"><div class="flex items-start justify-between mb-4"><div class="w-11 h-11 rounded-xl bg-purp-500/15 flex items-center justify-center"><svg class="w-5 h-5 text-purp-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><span class="font-mono text-xs text-sl-400 bg-white/5 px-2 py-1 rounded-full">25 pts</span></div><h3 class="font-bold mb-2">Ciberseguridad</h3><p class="text-sm text-sl-400 mb-3">2FA, backups, control de accesos.</p><div class="flex flex-wrap gap-1.5"><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">2FA</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Backups</span></div></div>
+<div class="bg-navy-800 border border-mint-500/20 rounded-2xl p-6 hover:border-mint-500/40 transition-all fu relative"><div class="absolute top-3 right-3 text-[9px] font-bold bg-mint-500 text-white px-2 py-0.5 rounded-full">Prioridad</div><div class="flex items-start justify-between mb-4"><div class="w-11 h-11 rounded-xl bg-mint-500/15 flex items-center justify-center"><svg class="w-5 h-5 text-mint-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div><span class="font-mono text-xs text-sl-400 bg-white/5 px-2 py-1 rounded-full">25 pts</span></div><h3 class="font-bold mb-2">IA Segura · EU AI Act</h3><p class="text-sm text-sl-400 mb-3">Políticas, minimización, proveedores, GPAI.</p><div class="flex flex-wrap gap-1.5"><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">Política IA</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-sl-400 border border-white/8">GPAI</span></div></div>
+</div></div>
+</section>
+
+
+<!-- CHECK GRATUITO -->
+<section id="test" class="py-24 bg-navy-900 border-y border-white/5">
+<div class="max-w-3xl mx-auto px-6">
+<div class="text-center mb-12 fu"><span class="font-mono text-xs font-medium text-cyber-400 tracking-widest uppercase">Check gratuito</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Evalúa tu nivel de cumplimiento ahora</h2><p class="text-sl-400 mt-3">12 preguntas · ~3 minutos · Sin registro · Resultado inmediato</p></div>
+<div class="bg-navy-800/80 backdrop-blur border border-white/6 rounded-2xl overflow-hidden fu" id="test-widget">
+<div class="px-8 pt-6"><div class="flex justify-between text-xs mb-2"><span class="text-sl-500 font-medium">Progreso</span><span class="font-mono text-brand-400 font-bold" id="prog-txt">0 / 12</span></div><div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyber-400 transition-all duration-500" id="prog-fill" style="width:0%"></div></div></div>
+<div class="p-8" id="test-body">
+<div class="q-slide active" id="q1"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-brand-400 bg-brand-500/15 px-2.5 py-0.5 rounded-full">01</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">RGPD Web</span></div><p class="text-lg font-bold mb-6">¿Tu web tiene política de privacidad actualizada?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q1',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, está actualizada y visible</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q1',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Existe pero no la reviso desde hace tiempo</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q1',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tengo o no lo sé</button></div></div>
+<div class="q-slide" id="q2"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-brand-400 bg-brand-500/15 px-2.5 py-0.5 rounded-full">02</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">RGPD Web</span></div><p class="text-lg font-bold mb-6">¿Tu web tiene aviso legal visible?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q2',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, en el footer y accesible</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q2',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Creo que sí, pero no estoy seguro/a</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q2',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos aviso legal</button></div></div>
+<div class="q-slide" id="q3"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-cyber-400 bg-cyber-500/15 px-2.5 py-0.5 rounded-full">03</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Cookies</span></div><p class="text-lg font-bold mb-6">¿Tu banner de cookies bloquea las cookies antes del consentimiento?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q3',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, bloqueamos todo hasta que el usuario acepta</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q3',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Tenemos banner pero no estoy seguro del bloqueo</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q3',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos banner o no bloqueamos nada</button></div></div>
+<div class="q-slide" id="q4"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-cyber-400 bg-cyber-500/15 px-2.5 py-0.5 rounded-full">04</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Cookies</span></div><p class="text-lg font-bold mb-6">¿Sabes qué cookies y scripts de terceros carga tu web?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q4',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, tenemos un inventario actualizado</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q4',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Más o menos, sabemos los principales</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q4',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No lo sabemos o no lo hemos revisado</button></div></div>
+<div class="q-slide" id="q5"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-purp-400 bg-purp-500/15 px-2.5 py-0.5 rounded-full">05</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Ciberseguridad</span></div><p class="text-lg font-bold mb-6">¿Tenéis doble factor de autenticación (2FA) en correo y cuentas críticas?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q5',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, en todas las cuentas clave</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q5',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Solo en algunas cuentas</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q5',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos 2FA activo</button></div></div>
+<div class="q-slide" id="q6"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-purp-400 bg-purp-500/15 px-2.5 py-0.5 rounded-full">06</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Ciberseguridad</span></div><p class="text-lg font-bold mb-6">¿Tenéis copias de seguridad verificadas y periódicas?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q6',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, backups automáticos y los verificamos</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q6',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Hacemos backups pero no los verificamos</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q6',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos sistema de backup claro</button></div></div>
+<div class="q-slide" id="q7"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-purp-400 bg-purp-500/15 px-2.5 py-0.5 rounded-full">07</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Ciberseguridad</span></div><p class="text-lg font-bold mb-6">¿Tenéis control de accesos a la información sensible?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q7',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, acceso restringido por roles y permisos</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q7',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Parcialmente, no del todo controlado</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q7',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos control de accesos definido</button></div></div>
+<div class="q-slide" id="q8"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-mint-400 bg-mint-500/15 px-2.5 py-0.5 rounded-full">08</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">IA Segura</span></div><p class="text-lg font-bold mb-6">¿Usáis herramientas de IA con datos de clientes o datos personales?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q8',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No usamos IA o no procesamos datos personales con IA</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q8',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Usamos IA pero evitamos datos personales</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q8',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, usamos IA con datos personales sin protocolo claro</button></div></div>
+<div class="q-slide" id="q9"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-mint-400 bg-mint-500/15 px-2.5 py-0.5 rounded-full">09</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">IA Segura</span></div><p class="text-lg font-bold mb-6">¿Tenéis política interna para el uso de herramientas de IA?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q9',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, tenemos política de uso de IA documentada</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q9',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Hay criterios informales pero nada escrito</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q9',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos ningún criterio definido</button></div></div>
+<div class="q-slide" id="q10"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-mint-400 bg-mint-500/15 px-2.5 py-0.5 rounded-full">10</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">IA Segura</span></div><p class="text-lg font-bold mb-6">¿Minimizáis o anonimizáis los datos antes de utilizarlos con herramientas de IA?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q10',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, siempre que podemos</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q10',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>A veces, sin un criterio sistemático</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q10',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No, usamos los datos tal cual</button></div></div>
+<div class="q-slide" id="q11"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-mint-400 bg-mint-500/15 px-2.5 py-0.5 rounded-full">11</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">IA Segura</span></div><p class="text-lg font-bold mb-6">¿Sabéis qué herramientas externas procesan los datos de vuestra organización?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q11',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, tenemos inventario de proveedores y DPA</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q11',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Conocemos los principales pero no todos</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q11',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No tenemos control sobre esto</button></div></div>
+<div class="q-slide" id="q12"><div class="flex items-center gap-2 mb-4"><span class="font-mono text-xs font-bold text-sl-400 bg-white/5 px-2.5 py-0.5 rounded-full">12</span><span class="text-xs font-semibold text-sl-500 uppercase tracking-wider">Contexto</span></div><p class="text-lg font-bold mb-6">¿Trabajáis con sector público, licitaciones o datos especialmente sensibles?</p><div class="grid gap-3"><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q12',2)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Sí, trabajamos con sector público o datos sensibles</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q12',1)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>Ocasionalmente o prevemos hacerlo</button><button class="opt flex items-center gap-4 p-4 rounded-xl border-2 border-white/8 bg-white/[.02] transition-all text-left text-sm font-medium hover:border-brand-400/40" onclick="sel(this,'q12',0)"><span class="od w-5 h-5 rounded-full border-2 border-sl-500 flex-shrink-0"></span>No, es sector privado sin datos especiales</button></div></div>
+</div>
+<div class="flex items-center justify-between px-8 py-5 border-t border-white/5"><button class="text-sm font-semibold text-sl-500 hover:text-white transition disabled:opacity-30" id="btn-prev" onclick="nav(-1)" disabled>← Anterior</button><button class="text-sm font-bold bg-brand-500 text-white px-6 py-2.5 rounded-lg hover:bg-brand-400 transition disabled:opacity-30 shadow-lg shadow-brand-500/20" id="btn-next" onclick="nav(1)" disabled>Siguiente →</button></div>
+</div>
+<!-- RESULT -->
+<div id="result-sec" class="mt-8" style="display:none"><div class="bg-navy-800/80 backdrop-blur border border-white/6 rounded-2xl overflow-hidden">
+<div class="p-8 text-center border-b border-white/5"><div class="flex gap-3 justify-center mb-6"><div class="w-7 h-7 rounded-full bg-white/5" id="sem-r"></div><div class="w-7 h-7 rounded-full bg-white/5" id="sem-a"></div><div class="w-7 h-7 rounded-full bg-white/5" id="sem-g"></div></div>
+<div class="w-36 h-36 mx-auto mb-5 relative flex items-center justify-center"><svg class="absolute inset-0 w-full h-full" viewBox="0 0 120 120" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><circle class="sc-fill" id="sc-fill" cx="60" cy="60" r="54" fill="none" stroke="#0ea5e9" stroke-width="8"/></svg><div class="text-center"><div class="text-3xl font-extrabold font-mono" id="sc-num">0</div><div class="text-xs text-sl-500">/ 100</div></div></div>
+<div class="mb-3"><span id="verdict-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold border"></span></div><p class="text-sm text-sl-400 max-w-lg mx-auto" id="result-msg"></p></div>
+<div id="ens-card" class="mx-6 mt-5 bg-gradient-to-br from-navy-700 to-navy-800 rounded-xl p-5 border border-brand-500/20" style="display:none"><div class="flex items-center gap-2 mb-3"><svg class="w-4 h-4 text-cyber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="font-mono text-xs font-bold text-cyber-400 tracking-wider">ENS READY</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden mb-2"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-cyber-400 transition-all duration-1000" id="ens-fill" style="width:0"></div></div><p class="text-xs text-sl-400" id="ens-lbl"></p></div>
+<div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-white/5"><div><div class="text-[10px] font-bold text-sl-500 uppercase tracking-wider mb-1.5">RGPD Web</div><div class="h-1.5 bg-white/5 rounded-full overflow-hidden mb-1"><div class="bkd-fill bg-brand-500" id="br-rgpd"></div></div><div class="font-mono text-sm font-bold" id="sc-rgpd">0/30</div></div><div><div class="text-[10px] font-bold text-sl-500 uppercase tracking-wider mb-1.5">Cookies</div><div class="h-1.5 bg-white/5 rounded-full overflow-hidden mb-1"><div class="bkd-fill bg-cyber-400" id="br-coo"></div></div><div class="font-mono text-sm font-bold" id="sc-coo">0/20</div></div><div><div class="text-[10px] font-bold text-sl-500 uppercase tracking-wider mb-1.5">Ciberseguridad</div><div class="h-1.5 bg-white/5 rounded-full overflow-hidden mb-1"><div class="bkd-fill bg-purp-400" id="br-cib"></div></div><div class="font-mono text-sm font-bold" id="sc-cib">0/25</div></div><div><div class="text-[10px] font-bold text-sl-500 uppercase tracking-wider mb-1.5">IA Segura</div><div class="h-1.5 bg-white/5 rounded-full overflow-hidden mb-1"><div class="bkd-fill bg-mint-400" id="br-ia"></div></div><div class="font-mono text-sm font-bold" id="sc-ia">0/25</div></div></div>
+<div class="p-6 border-b border-white/5"><h4 class="text-sm font-bold mb-4">Acciones prioritarias recomendadas</h4><div id="rec-list"></div></div>
+<div class="p-6 bg-gradient-to-br from-navy-950 to-navy-800 text-center"><h4 class="text-lg font-bold mb-2">Resultados orientativos. ¿Quieres un diagnóstico real?</h4><p class="text-sm text-sl-400 mb-5">Nuestros expertos pueden revisar tu situación en detalle.</p><div class="flex flex-wrap gap-3 justify-center"><a href="#contacto" class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-brand-500/25">Solicitar presupuesto</a><a href="#servicios" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white font-semibold px-6 py-3 rounded-xl text-sm border border-white/10 transition">Ver servicios</a></div></div>
+<div class="text-center py-4"><button class="text-sm font-semibold text-sl-500 hover:text-brand-400 transition" onclick="resetTest()">Reiniciar test</button></div>
+</div></div>
+</div></section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-14 fu"><span class="font-mono text-xs font-medium text-brand-400 tracking-widest uppercase">Servicios</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">¿Qué necesitas resolver?</h2><p class="text-sl-400 mt-3 max-w-lg mx-auto">Selecciona el área que más te preocupa. Puedes ir por partes o pedirlo todo junto.</p></div>
+<div class="flex flex-wrap gap-2 mb-8 fu">
+<button class="need-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-white/8 text-sm font-semibold text-sl-400 transition act" id="tab-rgpd" onclick="switchTab('rgpd')">RGPD</button>
+<button class="need-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-white/8 text-sm font-semibold text-sl-400 transition" id="tab-ciber" onclick="switchTab('ciber')">Ciberseguridad</button>
+<button class="need-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-white/8 text-sm font-semibold text-sl-400 transition" id="tab-ia" onclick="switchTab('ia')">IA Segura</button>
+<button class="need-tab need-tab-all inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-white/15 text-sm font-semibold text-sl-300 transition" id="tab-all" onclick="switchTab('all')">Todo incluido</button>
+</div>
+<div class="need-panel act" id="panel-rgpd"><div class="grid md:grid-cols-2 gap-5">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-7 fu"><div class="font-mono text-xs text-brand-400 font-semibold mb-2">Revisión + diagnóstico · 48h</div><h3 class="text-lg font-bold mb-3">Check RGPD Web</h3><p class="text-sm text-sl-400 mb-5">Para quien tiene web con usuarios y no está seguro de si cumple.</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Auditoría de privacidad y aviso legal</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Revisión de formularios y bases jurídicas</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Informe de gaps con prioridades</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Plantillas adaptadas</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-white/5 hover:bg-brand-500/15 text-white px-5 py-3 rounded-xl border border-white/10 hover:border-brand-500/30 transition" onclick="setServicio('rgpd-check')">Solicitar presupuesto</a></div>
+<div class="bg-navy-800 border-2 border-brand-500/30 rounded-2xl p-7 fu relative"><div class="absolute top-4 right-4 text-[10px] font-bold bg-brand-500 text-white px-2.5 py-0.5 rounded-full">Más completo</div><div class="font-mono text-xs text-brand-400 font-semibold mb-2">Proyecto · A medida</div><h3 class="text-lg font-bold mb-3">Adecuación RGPD + Cookies completa</h3><p class="text-sm text-sl-400 mb-5">Documentación, banner, registros y revisión de hosting.</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Todo lo del Check RGPD Web</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Auditoría técnica de cookies (scanner)</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Banner con bloqueo previo</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Registro de actividades de tratamiento</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Contratos con encargados</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-brand-500 hover:bg-brand-400 text-white px-5 py-3 rounded-xl transition shadow-lg shadow-brand-500/25" onclick="setServicio('rgpd-completo')">Solicitar presupuesto</a></div>
+</div></div>
+<div class="need-panel" id="panel-ciber"><div class="grid md:grid-cols-2 gap-5">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-7 fu"><div class="font-mono text-xs text-purp-400 font-semibold mb-2">Sesión de trabajo · 90 min</div><h3 class="text-lg font-bold mb-3">Ciberseguridad básica para tu equipo</h3><p class="text-sm text-sl-400 mb-5">Para PYMEs que saben que tienen huecos pero no saben por dónde empezar.</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Revisión de 2FA, contraseñas y accesos</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Evaluación del sistema de backups</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Checklist priorizado de mejoras</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Recomendaciones de herramientas</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-white/5 hover:bg-purp-500/15 text-white px-5 py-3 rounded-xl border border-white/10 hover:border-purp-500/30 transition" onclick="setServicio('ciber-basico')">Solicitar presupuesto</a></div>
+<div class="bg-navy-800 border-2 border-purp-500/30 rounded-2xl p-7 fu relative"><div class="absolute top-4 right-4 text-[10px] font-bold bg-purp-500 text-white px-2.5 py-0.5 rounded-full">Para licitaciones</div><div class="font-mono text-xs text-purp-400 font-semibold mb-2">Pre-auditoría · Proyecto</div><h3 class="text-lg font-bold mb-3">Pre-chequeo ENS Ready</h3><p class="text-sm text-sl-400 mb-5">Para quienes trabajan con administraciones públicas.</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Análisis de brecha ENS básico/medio</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Mapa de controles faltantes</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Documentación de seguridad básica</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Ruta hacia certificación</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-purp-500 hover:bg-purp-400 text-white px-5 py-3 rounded-xl transition shadow-lg shadow-purp-500/25" onclick="setServicio('ens')">Solicitar presupuesto</a></div>
+</div></div>
+<div class="need-panel" id="panel-ia"><div class="grid md:grid-cols-2 gap-5">
+<div class="bg-navy-800 border border-white/6 rounded-2xl p-7 fu"><div class="font-mono text-xs text-mint-400 font-semibold mb-2">Diagnóstico · 48h</div><h3 class="text-lg font-bold mb-3">Diagnóstico de IA en tu organización</h3><p class="text-sm text-sl-400 mb-5">¿Tu equipo usa ChatGPT, Copilot u otras herramientas con datos de clientes?</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Inventario de herramientas IA</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Revisión de flujos de datos</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Incumplimientos RGPD + AI Act</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Informe de riesgos</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-white/5 hover:bg-mint-500/15 text-white px-5 py-3 rounded-xl border border-white/10 hover:border-mint-500/30 transition" onclick="setServicio('ia-diagnostico')">Solicitar presupuesto</a></div>
+<div class="bg-navy-800 border-2 border-mint-500/30 rounded-2xl p-7 fu relative"><div class="absolute top-4 right-4 text-[10px] font-bold bg-mint-500 text-white px-2.5 py-0.5 rounded-full">Más solicitado</div><div class="font-mono text-xs text-mint-400 font-semibold mb-2">Proyecto completo · A medida</div><h3 class="text-lg font-bold mb-3">IA Segura: política + adecuación</h3><p class="text-sm text-sl-400 mb-5">Política de uso, cláusulas con proveedores, formación y alineación con el AI Act.</p><ul class="space-y-2 mb-6 text-sm text-sl-400"><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Todo lo del Diagnóstico de IA</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Política de uso de IA redactada</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Cláusulas contractuales proveedores IA</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Protocolo de minimización de datos</li><li class="flex items-start gap-2"><span class="text-mint-400 font-bold">✓</span>Formación básica al equipo (1h)</li></ul><a href="#contacto" class="block text-center text-sm font-bold bg-mint-500 hover:bg-mint-400 text-white px-5 py-3 rounded-xl transition shadow-lg shadow-mint-500/25" onclick="setServicio('ia-completo')">Solicitar presupuesto</a></div>
+</div></div>
+<div class="need-panel" id="panel-all"><div class="bg-navy-800 border-2 border-brand-500/25 rounded-2xl p-8 md:p-10 fu"><span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-brand-500/15 text-brand-400 border border-brand-500/20 mb-5">Paquete completo</span><h3 class="text-2xl font-extrabold mb-3">RGPD + Ciberseguridad + IA Segura</h3><p class="text-sl-400 mb-8 max-w-2xl">Para organizaciones que quieren resolver todo de una vez. Proyecto en fases, entregables claros, presupuesto cerrado.</p><div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-8"><div class="flex items-start gap-2 text-sm text-sl-400"><span class="text-mint-400 font-bold">✓</span><span><strong class="text-white">RGPD Web</strong> — Privacidad, aviso legal, registros</span></div><div class="flex items-start gap-2 text-sm text-sl-400"><span class="text-mint-400 font-bold">✓</span><span><strong class="text-white">Cookies</strong> — Auditoría, banner, bloqueo previo</span></div><div class="flex items-start gap-2 text-sm text-sl-400"><span class="text-mint-400 font-bold">✓</span><span><strong class="text-white">Ciberseguridad</strong> — 2FA, backups, accesos</span></div><div class="flex items-start gap-2 text-sm text-sl-400"><span class="text-mint-400 font-bold">✓</span><span><strong class="text-white">IA Segura</strong> — Política, minimización, proveedores</span></div></div><a href="#contacto" class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-bold px-7 py-3.5 rounded-xl text-sm transition shadow-lg shadow-brand-500/25" onclick="setServicio('paquete')">Solicitar presupuesto</a></div></div>
+</div></section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-24 bg-navy-900 border-t border-white/5">
+<div class="max-w-2xl mx-auto px-6">
+<div class="text-center mb-10 fu"><span class="font-mono text-xs font-medium text-cyber-400 tracking-widest uppercase">Contacto</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Hablemos de tu caso</h2><p class="text-sl-400 mt-3">Sin compromiso. Te respondemos en menos de 24h hábiles.</p></div>
+<div class="bg-navy-800/80 backdrop-blur border border-white/6 rounded-2xl p-8 sm:p-10 fu">
+<form id="lead-form" action="https://formspree.io/f/mykngrzn" method="POST" novalidate>
+<div class="grid sm:grid-cols-2 gap-5 mb-5"><div><label class="block text-sm font-semibold text-sl-300 mb-2">Nombre <span class="text-cyber-400">*</span></label><input type="text" name="nombre" required placeholder="Tu nombre" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition" autocomplete="given-name"></div><div><label class="block text-sm font-semibold text-sl-300 mb-2">Apellidos <span class="text-cyber-400">*</span></label><input type="text" name="apellidos" required placeholder="Tus apellidos" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition" autocomplete="family-name"></div></div>
+<div class="grid sm:grid-cols-2 gap-5 mb-5"><div><label class="block text-sm font-semibold text-sl-300 mb-2">Email profesional <span class="text-cyber-400">*</span></label><input type="email" name="email" required placeholder="tu@empresa.com" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition" autocomplete="email"></div><div><label class="block text-sm font-semibold text-sl-300 mb-2">Teléfono</label><input type="tel" name="telefono" placeholder="+34 600 000 000" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition" autocomplete="tel"></div></div>
+<div class="mb-5"><label class="block text-sm font-semibold text-sl-300 mb-2">Organización / Empresa</label><input type="text" name="organizacion" placeholder="Nombre de tu empresa o despacho" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition" autocomplete="organization"></div>
+<div class="mb-5"><label class="block text-sm font-semibold text-sl-300 mb-2">Sector <span class="text-cyber-400">*</span></label><select name="sector" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm focus:border-brand-400 outline-none transition appearance-none"><option value="" disabled selected class="bg-navy-900">Selecciona tu sector</option><option value="legal" class="bg-navy-900">Abogacía / Servicios jurídicos</option><option value="consultoria" class="bg-navy-900">Consultoría / Asesoría</option><option value="pyme" class="bg-navy-900">PYME / Empresa</option><option value="institucional" class="bg-navy-900">Sector público / Institucional</option><option value="tecnologia" class="bg-navy-900">Tecnología / SaaS</option><option value="salud" class="bg-navy-900">Salud / Sanidad</option><option value="otro" class="bg-navy-900">Otro</option></select></div>
+<div class="mb-5"><label class="block text-sm font-semibold text-sl-300 mb-2">Servicio de interés</label><select name="servicio" id="f-servicio" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm focus:border-brand-400 outline-none transition appearance-none"><option value="" class="bg-navy-900">Selecciona un servicio (opcional)</option><option value="rgpd-check" class="bg-navy-900">Check RGPD Web</option><option value="rgpd-completo" class="bg-navy-900">Adecuación RGPD + Cookies completa</option><option value="ciber-basico" class="bg-navy-900">Ciberseguridad básica</option><option value="ens" class="bg-navy-900">Pre-chequeo ENS Ready</option><option value="ia-diagnostico" class="bg-navy-900">Diagnóstico de IA</option><option value="ia-completo" class="bg-navy-900">IA Segura: política + adecuación</option><option value="paquete" class="bg-navy-900">Paquete completo RGPD + Ciber + IA</option><option value="otro" class="bg-navy-900">Otra consulta</option></select></div>
+<div class="mb-5"><label class="block text-sm font-semibold text-brand-300 mb-2">Tu puntuación del check <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-navy-700 text-brand-400 border border-brand-500/20 ml-1">Auto</span></label><input type="text" name="score_check" id="f-score" readonly placeholder="Haz el test primero" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sl-500 text-sm outline-none cursor-default opacity-60"></div>
+<div class="mb-5"><label class="block text-sm font-semibold text-sl-300 mb-2">Cuéntanos tu situación</label><textarea name="mensaje" rows="3" placeholder="Describe qué necesitas..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder:text-sl-600 focus:border-brand-400 outline-none transition resize-y"></textarea></div>
+<input type="hidden" name="source" value="Compliance Digital PRO"><input type="hidden" name="timestamp" id="f-ts">
+<input type="hidden" name="_subject" id="f-subject" value="Nuevo lead · Compliance Digital PRO">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<div class="flex items-start gap-3 mb-6"><input type="checkbox" id="f-consent" required class="mt-1 w-4 h-4 accent-brand-500 flex-shrink-0"><label for="f-consent" class="text-xs text-sl-400 leading-relaxed">He leído y acepto la <a href="politica-privacidad.html" class="text-brand-400 underline">política de privacidad</a>. Los datos se utilizarán conforme al RGPD. <span class="text-cyber-400">*</span></label></div>
+<button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-bold py-4 rounded-xl text-sm transition shadow-lg shadow-brand-500/25"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar solicitud</button>
+<div id="form-ok" class="hidden mt-4 p-4 bg-mint-500/10 border border-mint-500/20 rounded-xl text-center"><p class="text-mint-400 font-semibold text-sm">¡Solicitud enviada correctamente! Te contactaremos en menos de 24h hábiles.</p></div>
+</form></div></div></section>
+
+<!-- FOOTER -->
+<footer id="disclaimer" class="border-t border-white/5 py-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+<div><div class="flex items-center gap-3 mb-4"><div class="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="text-sm font-extrabold">Compliance<span class="text-brand-400">Digital</span><span class="text-cyber-400 text-xs font-mono ml-1">PRO</span></span></div><p class="text-xs text-sl-500 leading-relaxed max-w-xs">Check gratuito de RGPD, cookies, ciberseguridad e IA segura para profesionales en España.</p></div>
+<div><h4 class="text-xs font-bold text-sl-500 uppercase tracking-widest mb-4">Servicios</h4><ul class="space-y-2"><li><a href="#servicios" onclick="switchTab('rgpd')" class="text-sm text-sl-400 hover:text-brand-300 transition">RGPD Web</a></li><li><a href="#servicios" onclick="switchTab('ciber')" class="text-sm text-sl-400 hover:text-brand-300 transition">Ciberseguridad</a></li><li><a href="#servicios" onclick="switchTab('ia')" class="text-sm text-sl-400 hover:text-brand-300 transition">IA Segura</a></li><li><a href="#servicios" onclick="switchTab('all')" class="text-sm text-sl-400 hover:text-brand-300 transition">Paquete completo</a></li></ul></div>
+<div><h4 class="text-xs font-bold text-sl-500 uppercase tracking-widest mb-4">Recursos</h4><ul class="space-y-2"><li><a href="#test" class="text-sm text-sl-400 hover:text-brand-300 transition">Check gratuito</a></li></ul></div>
+<div><h4 class="text-xs font-bold text-sl-500 uppercase tracking-widest mb-4">Legal</h4><ul class="space-y-2"><li><a href="politica-privacidad.html" class="text-sm text-sl-400 hover:text-brand-300 transition">Política de privacidad</a></li><li><a href="aviso-legal.html" class="text-sm text-sl-400 hover:text-brand-300 transition">Aviso legal</a></li><li><a href="politica-cookies.html" class="text-sm text-sl-400 hover:text-brand-300 transition">Política de cookies</a></li></ul></div>
+</div>
+<hr class="border-white/5 mb-6">
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4"><p class="text-xs text-sl-600">© 2026 Compliance Digital PRO · Todos los derechos reservados</p><p class="text-[11px] text-sl-600 italic text-center sm:text-right max-w-lg"><strong>Aviso:</strong> Los resultados del check son orientativos e informativos. No constituyen asesoramiento jurídico.</p></div>
+</div></footer>
+
+<!-- Cookie-free badge -->
+<div class="cookie-badge" id="cookie-badge" onclick="toggleCookieTip()">
+  <div class="cookie-badge-icon">
+    <!-- Cookie SVG -->
+    <svg class="cookie-svg" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="10" fill="rgba(217,180,120,.85)"/>
+      <circle cx="8" cy="9" r="1.5" fill="#7c5a2a"/>
+      <circle cx="14" cy="8" r="1.2" fill="#7c5a2a"/>
+      <circle cx="11" cy="14" r="1.4" fill="#7c5a2a"/>
+      <circle cx="16" cy="13" r="1.1" fill="#7c5a2a"/>
+      <circle cx="7" cy="14" r="1" fill="#7c5a2a"/>
+      <!-- Bite mark -->
+      <circle cx="19" cy="5" r="4" fill="#040a18"/>
+    </svg>
+    <div class="slash"></div>
+    <div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="cookie-badge-text">
+    <div class="cookie-badge-text-inner">
+      <span class="cb-title"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sitio 100% libre de cookies de rastreo</span>
+      <span class="cb-sub">Este portal no utiliza cookies de terceros, rastreo ni analítica invasiva.</span>
+    </div>
+  </div>
+  <!-- Tooltip -->
+  <div class="cookie-tooltip" id="cookie-tip">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 rounded-xl bg-mint-500/15 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-mint-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="text-sm font-bold text-white">Zero Cookies Policy</div>
+        <div class="text-[10px] font-mono text-mint-400">Compliance Digital PRO</div>
+      </div>
+    </div>
+    <div class="space-y-2.5 text-xs text-sl-400 leading-relaxed">
+      <div class="flex items-start gap-2"><span class="text-mint-400 font-bold mt-0.5">✓</span><span><strong class="text-sl-200">Sin cookies de rastreo.</strong> No usamos Google Analytics, Meta Pixel ni trackers de terceros.</span></div>
+      <div class="flex items-start gap-2"><span class="text-mint-400 font-bold mt-0.5">✓</span><span><strong class="text-sl-200">Sin fingerprinting.</strong> No recopilamos huellas digitales del navegador.</span></div>
+      <div class="flex items-start gap-2"><span class="text-mint-400 font-bold mt-0.5">✓</span><span><strong class="text-sl-200">Formulario solo con Formspree.</strong> Tus datos van directo a nuestro equipo, sin intermediarios.</span></div>
+      <div class="flex items-start gap-2"><span class="text-mint-400 font-bold mt-0.5">✓</span><span><strong class="text-sl-200">Predicamos con el ejemplo.</strong> Si asesoramos en RGPD, nuestra web debe cumplir primero.</span></div>
+    </div>
+    <div class="mt-3 pt-3 border-t border-white/5 text-[10px] text-sl-500 font-mono">Conforme al RGPD, LOPDGDD y directrices AEPD sobre cookies</div>
+  </div>
+</div>
+
+<button id="scroll-top" class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 opacity-0 translate-y-3 transition-all duration-300 hover:bg-brand-400" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<script>
+!function(){var t=new Date('2026-08-02T00:00:00+02:00').getTime();function u(){var n=Date.now(),d=t-n;if(d<=0)return;var dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5),mm=Math.floor(d%36e5/6e4),ss=Math.floor(d%6e4/1e3);document.getElementById('cd-d').textContent=dd;document.getElementById('cd-h').textContent=String(hh).padStart(2,'0');document.getElementById('cd-m').textContent=String(mm).padStart(2,'0');document.getElementById('cd-s').textContent=String(ss).padStart(2,'0')}u();setInterval(u,1e3)}();
+var cObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,t=+el.dataset.target,s=performance.now();!function a(n){var p=Math.min((n-s)/1200,1);el.textContent=Math.round(t*p);p<1&&requestAnimationFrame(a)}(s);cObs.unobserve(el)}})},{threshold:.3});document.querySelectorAll('.counter').forEach(function(c){cObs.observe(c)});
+var st={cur:1,ans:{},done:false};
+function nav(d){var nx=st.cur+d;if(nx<1||nx>12)return;document.getElementById('q'+st.cur).classList.remove('active');st.cur=nx;document.getElementById('q'+st.cur).classList.add('active');updateUI()}
+function sel(btn,qid,val){btn.parentElement.querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel')});btn.classList.add('sel');st.ans[qid]=val;updateUI();setTimeout(function(){if(st.cur<12)nav(1);else{var nb=document.getElementById('btn-next');nb.textContent='Ver resultado →';nb.disabled=false;nb.onclick=showResult}},360)}
+function updateUI(){var done=Object.keys(st.ans).length;document.getElementById('prog-fill').style.width=(done/12*100)+'%';document.getElementById('prog-txt').textContent=done+' / 12';document.getElementById('btn-prev').disabled=st.cur<=1;var nb=document.getElementById('btn-next'),a=st.ans['q'+st.cur]!==undefined;if(st.cur===12&&a){nb.disabled=false;nb.textContent='Ver resultado →';nb.onclick=showResult}else if(st.cur<12&&a){nb.disabled=false;nb.textContent='Siguiente →';nb.onclick=function(){nav(1)}}else{nb.disabled=true;nb.textContent=st.cur===12?'Ver resultado →':'Siguiente →';nb.onclick=function(){nav(1)}}}
+function calcArea(qs,max){var r=0;qs.forEach(function(q){r+=st.ans[q]||0});return Math.round(r/(qs.length*2)*max)}
+function calcENS(){var r=['q5','q6','q7','q11'],raw=r.reduce(function(s,q){return s+(st.ans[q]||0)},0),ctx=st.ans.q12||0,m=ctx===0?.3:ctx===1?.6:1;return Math.round(raw/8*10*m)}
+function getRecs(sc,tot){var r=[];if(sc.rgpd<20)r.push('<strong>Actualiza tu política de privacidad y aviso legal.</strong> Son obligatorios bajo RGPD y LSSI.');if(sc.coo<14)r.push('<strong>Implementa un banner de cookies con bloqueo previo.</strong> Las cookies no pueden activarse sin consentimiento.');if(sc.coo>=14&&sc.coo<20)r.push('<strong>Elabora un inventario de cookies y scripts de terceros.</strong>');if(sc.cib<17)r.push('<strong>Activa 2FA en correo y cuentas clave.</strong> Previene el 90% de accesos no autorizados.');if((st.ans.q6||0)<2)r.push('<strong>Establece y verifica copias de seguridad.</strong> Sin backups verificados, un ransomware puede ser irreversible.');if(sc.ia<17)r.push('<strong>Define una política interna de uso de IA.</strong> Si tu equipo usa ChatGPT u otras herramientas, necesitas reglas claras.');if((st.ans.q10||0)===0&&(st.ans.q8||2)<2)r.push('<strong>Minimiza los datos antes de usar IA.</strong> Nunca introduzcas datos personales sin anonimizar.');if(tot>=75&&r.length===0){r.push('<strong>Mantén la documentación actualizada anualmente.</strong>');r.push('<strong>Forma a tu equipo en ciberseguridad básica.</strong>')}return r.slice(0,5)}
+function animC(el,f,t,d){var s=performance.now();!function u(n){var p=Math.min((n-s)/d,1);el.textContent=Math.round(f+(t-f)*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(u)}(s)}
+function showResult(){var sc={rgpd:calcArea(['q1','q2'],30),coo:calcArea(['q3','q4'],20),cib:calcArea(['q5','q6','q7'],25),ia:calcArea(['q8','q9','q10','q11'],25)},tot=sc.rgpd+sc.coo+sc.cib+sc.ia,ens=calcENS(),showENS=(st.ans.q12||0)>=1;document.getElementById('test-widget').style.display='none';var rs=document.getElementById('result-sec');rs.style.display='block';var col,verdict,msg,bc;if(tot>=75){col='g';verdict='✅ Nivel ACEPTABLE';bc='bg-mint-500/15 text-mint-400 border-mint-500/20';msg='Tu organización tiene una base sólida. Recomendamos revisión anual.'}else if(tot>=45){col='a';verdict='⚠️ Nivel MEJORABLE';bc='bg-warn-500/15 text-warn-400 border-warn-500/20';msg='Tienes lagunas relevantes. Existen riesgos reales a corto plazo.'}else{col='r';verdict='🔴 Nivel CRÍTICO';bc='bg-danger-500/15 text-danger-400 border-danger-500/20';msg='Incumplimientos significativos. Actúa cuanto antes.'}var semC={g:'#10b981',a:'#f59e0b',r:'#ef4444'};setTimeout(function(){var s=document.getElementById('sem-'+col);s.style.background=semC[col];s.style.boxShadow='0 0 20px '+semC[col]+'80'},300);var circle=document.getElementById('sc-fill');circle.style.stroke=semC[col];setTimeout(function(){circle.style.strokeDashoffset=339-(tot/100)*339},100);animC(document.getElementById('sc-num'),0,tot,1000);var vb=document.getElementById('verdict-badge');vb.className='inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold border '+bc;vb.textContent=verdict;document.getElementById('result-msg').textContent=msg;if(showENS){document.getElementById('ens-card').style.display='block';setTimeout(function(){document.getElementById('ens-fill').style.width=ens*10+'%'},600);var el2=ens>=7?'Buena base para ENS.':ens>=4?'Brecha moderada.':'Brecha significativa.';document.getElementById('ens-lbl').textContent='Indicador pre-ENS: '+ens+'/10 · '+el2}setTimeout(function(){document.getElementById('br-rgpd').style.width=sc.rgpd/30*100+'%';document.getElementById('br-coo').style.width=sc.coo/20*100+'%';document.getElementById('br-cib').style.width=sc.cib/25*100+'%';document.getElementById('br-ia').style.width=sc.ia/25*100+'%';document.getElementById('sc-rgpd').textContent=sc.rgpd+'/30';document.getElementById('sc-coo').textContent=sc.coo+'/20';document.getElementById('sc-cib').textContent=sc.cib+'/25';document.getElementById('sc-ia').textContent=sc.ia+'/25'},400);var recs=getRecs(sc,tot);document.getElementById('rec-list').innerHTML=recs.map(function(r,i){return'<div class="flex gap-3 items-start py-3 border-b border-white/5 last:border-0"><div class="w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center bg-brand-500/15 text-brand-400 font-mono text-xs font-bold">'+(i+1)+'</div><div class="text-sm text-sl-400 leading-relaxed pt-1">'+r+'</div></div>'}).join('');document.getElementById('f-score').value='Score: '+tot+'/100 · '+verdict;setTimeout(function(){rs.scrollIntoView({behavior:'smooth',block:'start'})},200);st.done=true}
+function resetTest(){st={cur:1,ans:{},done:false};document.querySelectorAll('.q-slide').forEach(function(s){s.classList.remove('active')});document.getElementById('q1').classList.add('active');document.querySelectorAll('#test-body .opt').forEach(function(b){b.classList.remove('sel')});document.getElementById('prog-fill').style.width='0%';document.getElementById('prog-txt').textContent='0 / 12';document.getElementById('btn-prev').disabled=true;var nb=document.getElementById('btn-next');nb.disabled=true;nb.textContent='Siguiente →';nb.onclick=function(){nav(1)};document.getElementById('result-sec').style.display='none';document.getElementById('ens-card').style.display='none';document.getElementById('test-widget').style.display='block';document.getElementById('test').scrollIntoView({behavior:'smooth'})}
+function switchTab(area){document.querySelectorAll('.need-tab').forEach(function(t){t.classList.remove('act')});document.getElementById('tab-'+area).classList.add('act');document.querySelectorAll('.need-panel').forEach(function(p){p.classList.remove('act')});document.getElementById('panel-'+area).classList.add('act')}
+function setServicio(val){var s=document.getElementById('f-servicio');if(s)s.value=val}
+document.getElementById('lead-form').addEventListener('submit',function(e){e.preventDefault();var form=e.target,btn=document.getElementById('submit-btn');if(!document.getElementById('f-consent').checked){alert('Por favor, acepta la política de privacidad.');return}document.getElementById('f-ts').value=new Date().toISOString();var nombre=form.querySelector('[name=nombre]').value.trim();var servicio=document.getElementById('f-servicio');var servTxt=servicio.options[servicio.selectedIndex]?servicio.options[servicio.selectedIndex].text:'Sin especificar';document.getElementById('f-subject').value='Nuevo lead · '+nombre+' · '+servTxt+' · Compliance Digital PRO';btn.disabled=true;btn.innerHTML='<svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M12 2a10 10 0 019.95 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg> Enviando...';fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(function(r){if(r.ok){btn.style.display='none';document.getElementById('form-ok').classList.remove('hidden')}else{alert('Error al enviar. Inténtalo de nuevo.');btn.disabled=false;btn.innerHTML='Enviar solicitud'}}).catch(function(){alert('Error de conexión. Inténtalo de nuevo.');btn.disabled=false;btn.innerHTML='Enviar solicitud'})});
+window.addEventListener('scroll',function(){var n=document.getElementById('main-nav');if(window.scrollY>60){n.style.background='rgba(8,18,34,.95)';n.style.backdropFilter='blur(12px)';n.style.borderBottom='1px solid rgba(255,255,255,.05)';n.style.padding='10px 0'}else{n.style.background='transparent';n.style.backdropFilter='none';n.style.borderBottom='none';n.style.padding='16px 0'}var s=document.getElementById('scroll-top');s.style.opacity=window.scrollY>400?'1':'0';s.style.transform=window.scrollY>400?'translateY(0)':'translateY(12px)'},{passive:true});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.fu').forEach(function(el){obs.observe(el)});
+
+/* === COOKIE BADGE === */
+var cookieTipOpen=false;
+function toggleCookieTip(){
+  var tip=document.getElementById('cookie-tip');
+  cookieTipOpen=!cookieTipOpen;
+  if(cookieTipOpen){tip.classList.add('vis');spawnCrumbs();}
+  else{tip.classList.remove('vis');}
+}
+document.addEventListener('click',function(e){
+  if(cookieTipOpen&&!document.getElementById('cookie-badge').contains(e.target)){
+    document.getElementById('cookie-tip').classList.remove('vis');cookieTipOpen=false;
+  }
+});
+function spawnCrumbs(){
+  var badge=document.querySelector('.cookie-badge-icon');
+  var rect=badge.getBoundingClientRect();
+  for(var i=0;i<8;i++){
+    var crumb=document.createElement('div');
+    crumb.className='cookie-crumb';
+    var hue=['#d9b478','#7c5a2a','#b8944a','#a07838'][Math.floor(Math.random()*4)];
+    crumb.style.cssText='position:fixed;width:'+(3+Math.random()*4)+'px;height:'+(3+Math.random()*4)+'px;border-radius:50%;background:'+hue+';left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top+rect.height/2)+'px;pointer-events:none;z-index:91;--cx:'+(Math.random()*60-30)+'px;--cy:'+(-20-Math.random()*40)+'px;animation:crumb-float .6s ease-out forwards;animation-delay:'+i*40+'ms';
+    document.body.appendChild(crumb);
+    setTimeout(function(el){el.remove()},800,crumb);
+  }
+}
+
+/* === NEURAL NETWORK ANIMATION === */
+(function(){
+var canvas=document.getElementById('nn-canvas');
+if(!canvas)return;
+var ctx=canvas.getContext('2d');
+var hero=document.getElementById('hero-section');
+var W,H,nodes=[],pulses=[],mouse={x:-999,y:-999};
+var COLORS=['rgba(14,165,233,','rgba(6,182,212,','rgba(16,185,129,','rgba(139,92,246,'];
+var NODE_COUNT=window.innerWidth<768?35:65;
+var CONNECT_DIST=window.innerWidth<768?120:160;
+var PULSE_CHANCE=0.008;
+
+function resize(){
+  var r=hero.getBoundingClientRect();
+  W=canvas.width=r.width;
+  H=canvas.height=r.height;
+}
+resize();
+window.addEventListener('resize',resize);
+
+// Track mouse in hero
+hero.addEventListener('mousemove',function(e){
+  var r=hero.getBoundingClientRect();
+  mouse.x=e.clientX-r.left;
+  mouse.y=e.clientY-r.top;
+});
+hero.addEventListener('mouseleave',function(){mouse.x=-999;mouse.y=-999;});
+
+function Node(){
+  this.x=Math.random()*W;
+  this.y=Math.random()*H;
+  this.vx=(Math.random()-.5)*.4;
+  this.vy=(Math.random()-.5)*.4;
+  this.r=Math.random()*2+1;
+  this.ci=Math.floor(Math.random()*COLORS.length);
+  this.bright=Math.random()*.4+.3;
+  this.pulsePhase=Math.random()*Math.PI*2;
+}
+
+for(var i=0;i<NODE_COUNT;i++)nodes.push(new Node());
+
+function Pulse(a,b){
+  this.ax=a.x;this.ay=a.y;
+  this.bx=b.x;this.by=b.y;
+  this.t=0;this.speed=.008+Math.random()*.012;
+  this.ci=a.ci;
+  this.alive=true;
+}
+
+function dist(a,b){return Math.sqrt((a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y));}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var time=Date.now()*.001;
+
+  // Update nodes
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;
+    if(n.y<0||n.y>H)n.vy*=-1;
+    // Mouse repulsion
+    var dx=n.x-mouse.x,dy=n.y-mouse.y,md=Math.sqrt(dx*dx+dy*dy);
+    if(md<150&&md>0){var force=(150-md)/150*.3;n.x+=dx/md*force;n.y+=dy/md*force;}
+  }
+
+  // Draw connections
+  for(var i=0;i<nodes.length;i++){
+    for(var j=i+1;j<nodes.length;j++){
+      var d=dist(nodes[i],nodes[j]);
+      if(d<CONNECT_DIST){
+        var alpha=(.35*(1-d/CONNECT_DIST));
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.strokeStyle=COLORS[nodes[i].ci]+alpha+')';
+        ctx.lineWidth=.6;
+        ctx.stroke();
+        // Spawn pulse
+        if(Math.random()<PULSE_CHANCE&&pulses.length<30){
+          pulses.push(new Pulse(nodes[i],nodes[j]));
+        }
+      }
+    }
+  }
+
+  // Draw nodes
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    var pulse=Math.sin(time*2+n.pulsePhase)*.3+.7;
+    var glow=n.bright*pulse;
+    // Outer glow
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r*4,0,Math.PI*2);
+    var grad=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*4);
+    grad.addColorStop(0,COLORS[n.ci]+(glow*.4)+')');
+    grad.addColorStop(1,COLORS[n.ci]+'0)');
+    ctx.fillStyle=grad;
+    ctx.fill();
+    // Core
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle=COLORS[n.ci]+glow+')';
+    ctx.fill();
+  }
+
+  // Draw pulses
+  for(var i=pulses.length-1;i>=0;i--){
+    var p=pulses[i];
+    p.t+=p.speed;
+    if(p.t>=1){pulses.splice(i,1);continue;}
+    var px=p.ax+(p.bx-p.ax)*p.t;
+    var py=p.ay+(p.by-p.ay)*p.t;
+    var pa=Math.sin(p.t*Math.PI)*.9;
+    ctx.beginPath();
+    ctx.arc(px,py,2.5,0,Math.PI*2);
+    var pg=ctx.createRadialGradient(px,py,0,px,py,6);
+    pg.addColorStop(0,COLORS[p.ci]+pa+')');
+    pg.addColorStop(1,COLORS[p.ci]+'0)');
+    ctx.fillStyle=pg;
+    ctx.fill();
+    // Bright core
+    ctx.beginPath();
+    ctx.arc(px,py,1.2,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,255,255,'+pa*.7+')';
+    ctx.fill();
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body></html>
